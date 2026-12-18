@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>新人識別證照片繳交</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    padding: 20px;
+}
+
+.container {
+    max-width: 420px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #234a80;
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #2463a6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.note {
+    font-size: 13px;
+    color: #666;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>新人識別證照片繳交</h2>
+
+<p>請填寫以下資料，並依指示寄送識別證照片。</p>
+
+<form id="photoForm">
+
+<label>員工編號</label>
+<input type="text" id="empid" required>
+
+<label>中文姓名</label>
+<input type="text" id="name" required>
+
+<button type="submit">下一步：開啟郵件</button>
+
+</form>
+
+<p class="note">
+請於開啟郵件後，新增本人識別證照片附件，再按下寄送。
+</p>
+
+</div>
+
+<script>
+document.getElementById("photoForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    var empid = document.getElementById("empid").value.trim();
+    var name = document.getElementById("name").value.trim();
+
+    if (!empid || !name) {
+        alert("請填寫員工編號及姓名");
+        return;
+    }
+
+    var email = "mayhuang@fmt.com.tw";
+
+    var subject = "新人識別證照片_" + empid + "_" + name;
+
+    var body =
+        "您好：\r\n\r\n" +
+        "附件為本人識別證製作用照片，敬請查收。\r\n\r\n" +
+        "員工編號：" + empid + "\r\n" +
+        "姓名：" + name + "\r\n\r\n" +
+        "謝謝！";
+
+    var mailto =
+        "mailto:" + email +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailto;
+});
+</script>
+
+</body>
+</html>
