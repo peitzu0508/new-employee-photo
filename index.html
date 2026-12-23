@@ -1,96 +1,234 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>新人識別證照片繳交</title>
+
 <style>
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f5f7fa;
-    padding: 20px;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+    padding: 24px 16px;
 }
+
 .container {
-    max-width: 420px;
-    margin: 40px auto;
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 480px;
+    margin: 0 auto;
+    background: white;
+    padding: 32px 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
+
 h2 {
-    text-align: center;
-    color: #234a80;
+    text-align: center;
+    color: #174783;
+    margin-bottom: 28px;
+    font-size: 24px;
 }
+
+.description {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
 label {
-    display: block;
-    margin-top: 20px;
-    font-weight: bold;
+    display: block;
+    margin-top: 22px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 16px;
 }
+
 input {
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
 }
+
+input:focus {
+    outline: 2px solid #90b9e8;
+    border-color: #2864a5;
+}
+
 button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 25px;
-    background: #2463a6;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
+    width: 100%;
+    padding: 15px;
+    margin-top: 32px;
+    background: #2864a5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
 }
+
+button:hover {
+    background: #174783;
+}
+
+button:focus-visible {
+    outline: 3px solid #90b9e8;
+    outline-offset: 3px;
+}
+
 .note {
-    font-size: 13px;
-    color: #666;
-    margin-top: 20px;
+    font-size: 13px;
+    color: #666;
+    margin-top: 20px;
+    line-height: 1.7;
 }
+
+/* JPG 格式提醒 */
+
+.jpg-notice {
+    background: #fff7e6;
+    border: 1px solid #f2cf8d;
+    border-left: 5px solid #e5a22a;
+    padding: 14px 16px;
+    margin-top: 22px;
+    border-radius: 6px;
+}
+
+.jpg-notice-title {
+    color: #a15c00;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.jpg-notice-text {
+    font-size: 14px;
+    color: #664600;
+    line-height: 1.8;
+}
+
+.highlight {
+    color: #c62828;
+    font-weight: bold;
+}
+
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
 <h2>新人識別證照片繳交</h2>
-<p>請填寫以下資料，並依指示寄送識別證照片。</p>
-<form id="photoForm">
-<label>員工編號</label>
-<input type="text" id="empid" required>
-<label>中文姓名</label>
-<input type="text" id="name" required>
-<button type="submit">下一步：開啟郵件</button>
-</form>
-<p class="note">
-請於開啟郵件後，新增本人識別證照片附件(JPG檔)，再按下寄送。
+
+<p class="description">
+請填寫以下資料，並依指示寄送識別證照片。<br>
+照片檔案格式限
+<span class="highlight">JPG（.jpg／.jpeg）</span>。
 </p>
+
+<form id="photoForm">
+
+<label for="empid">員工編號</label>
+<input
+    type="text"
+    id="empid"
+    maxlength="30"
+    required
+>
+
+<label for="name">中文姓名</label>
+<input
+    type="text"
+    id="name"
+    maxlength="30"
+    required
+>
+
+<button type="submit">
+下一步：開啟郵件
+</button>
+
+</form>
+
+<!-- JPG 格式提醒 -->
+
+<div class="jpg-notice">
+
+<div class="jpg-notice-title">
+⚠️ 照片格式提醒
 </div>
+
+<div class="jpg-notice-text">
+請提供清晰之個人識別證照片，<br>
+檔案格式限
+<span class="highlight">JPG（.jpg／.jpeg）</span>，<br>
+恕不接受 PNG、HEIC 或其他格式。
+</div>
+
+</div>
+
+<p class="note">
+請於開啟郵件後，新增本人識別證照片附件，
+確認照片為 JPG 格式，再按下寄送。
+</p>
+
+</div>
+
 <script>
-document.getElementById("photoForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    var empid = document.getElementById("empid").value.trim();
-    var name = document.getElementById("name").value.trim();
-    if (!empid || !name) {
-        alert("請填寫員工編號及姓名");
-        return;
-    }
-    var email = "mayhuang@fmt.com.tw";
-    var subject = "新人識別證照片_" + empid + "_" + name;
-    var body =
-        "您好：\r\n\r\n" +
-        "附件為本人識別證製作用照片，敬請查收。\r\n\r\n" +
-        "員工編號：" + empid + "\r\n" +
-        "姓名：" + name + "\r\n\r\n" +
-        "謝謝！";
-    var mailto =
-        "mailto:" + email +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
-    window.location.href = mailto;
+
+document.getElementById("photoForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    // 取得員工編號及姓名
+    var empid = document.getElementById("empid").value.trim();
+    var name = document.getElementById("name").value.trim();
+
+    // 檢查是否填寫
+    if (!empid || !name) {
+        alert("請填寫員工編號及中文姓名");
+        return;
+    }
+
+    // 固定收件者
+    var email = "mayhuang@fmt.com.tw";
+
+    // 自動產生郵件主旨
+    var subject =
+        "新人識別證照片_" + empid + "_" + name;
+
+    // 自動產生郵件內文
+    var body =
+        "您好：\r\n\r\n" +
+        "附件為本人識別證製作用照片，敬請查收。\r\n\r\n" +
+        "員工編號：" + empid + "\r\n" +
+        "姓名：" + name + "\r\n\r\n" +
+        "照片格式：JPG（.jpg／.jpeg）\r\n\r\n" +
+        "謝謝！";
+
+    // 建立郵件連結
+    var mailto =
+        "mailto:" + email +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    // 開啟郵件
+    window.location.href = mailto;
+
 });
+
 </script>
+
 </body>
 </html>
